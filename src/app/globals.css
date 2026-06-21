@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KaTeX styles for math rendering */
+@import "katex/dist/katex.min.css";
+
+:root {
+  /* Font CSS vars are injected by next/font in layout.tsx as
+     --font-sans / --font-display / --font-mono. Fallbacks below. */
+  --font-sans-fallback: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono-fallback: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Strong custom easings (shared with tailwind transitionTimingFunction). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0a0a12;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  @apply bg-ink-900 text-ink-100 antialiased;
+  font-feature-settings: "ss01", "cv01", "cv03";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: theme("colors.volt.300");
+  color: theme("colors.ink.950");
+}
+
+/* ----------------------------------------------------------------------------
+   Ambient backgrounds — used behind heroes and sections for cinematic depth.
+---------------------------------------------------------------------------- */
+
+/* Fine film grain. Cheap, GPU-friendly, kills banding on dark gradients. */
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Dot-matrix grid — a quiet nod to vectors/matrices. */
+.bg-matrix {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(123, 144, 255, 0.18) 1px,
+    transparent 0
+  );
+  background-size: 38px 38px;
+}
+
+/* Soft aurora mesh — slow-drifting radial blooms. */
+.bg-aurora {
+  background:
+    radial-gradient(40rem 40rem at 12% 8%, rgba(91, 111, 255, 0.22), transparent 60%),
+    radial-gradient(34rem 34rem at 88% 22%, rgba(205, 242, 80, 0.1), transparent 60%),
+    radial-gradient(48rem 48rem at 60% 100%, rgba(70, 84, 245, 0.16), transparent 60%);
+  background-size: 200% 200%;
+}
+
+/* Glass surface — floating nav, pills, raised cards. */
+.glass {
+  background-color: rgba(18, 18, 30, 0.6);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Thin gradient hairline border via mask (used on premium cards). */
+.ring-gradient {
+  position: relative;
+}
+.ring-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-glow {
+  text-shadow: 0 0 32px rgba(91, 111, 255, 0.35);
+}
+
+/* Infinite marquee track (CSS only — no JS needed). */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* ----------------------------------------------------------------------------
+   Scrollbar
+---------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme("colors.ink.600") transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: theme("colors.ink.600");
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: theme("colors.ink.500");
+}
+
+/* ----------------------------------------------------------------------------
+   KaTeX — keep equations light on the dark surface and scrollable on mobile.
+---------------------------------------------------------------------------- */
+.katex {
+  color: inherit;
+}
+.katex-display {
+  @apply overflow-x-auto overflow-y-hidden py-1;
+  max-width: 100%;
+}
+.katex-display > .katex {
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------------
+   Accessibility
+---------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid theme("colors.volt.300");
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Honor reduced-motion: kill marquees, floats, and scroll animations.
+   GSAP reveals also check this flag and render content statically. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .gsap-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

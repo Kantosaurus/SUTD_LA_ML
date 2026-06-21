@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# generated content (built from README.md + exercises/ by scripts/build-content.mjs)
+/src/content/generated/
+
+# misc
+.DS_Store
+*.pem
+.vscode/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# scratch / smoke-test logs
+/srv_out.txt
+/srv_err.txt
+/server_log.txt
+/build_log.txt
+/fb.txt
